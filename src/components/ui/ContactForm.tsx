@@ -1,9 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { BorderBeam } from "./BorderBeam";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { CirclingBorderLight } from "@/components/ui/CirclingBorderLight";
+import {
+    faPaperPlane,
+    faUser,
+    faEnvelope,
+    faBuilding,
+    faSliders,
+    faCommentDots,
+    faCheckCircle,
+    faTriangleExclamation,
+    faCircleNotch,
+} from "@fortawesome/free-solid-svg-icons";
 
-export default function ContactForm() {
+export default function ContactForm({ emailReady }: { emailReady: boolean }) {
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     const [errorMessage, setErrorMessage] = useState("");
 
@@ -26,7 +38,7 @@ export default function ContactForm() {
 
             const result = await response.json();
 
-            if (!response.ok) {
+            if (!response.ok || result.success !== true) {
                 let message = result.error || "Something went wrong";
                 if (result.details) {
                     if (Array.isArray(result.details)) {
@@ -50,92 +62,108 @@ export default function ContactForm() {
     }
 
     return (
-        <div className="relative group">
-            {/* Outer Glow Background */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur opacity-30 group-hover:opacity-75 transition duration-1000 group-hover:duration-200" />
+        <div className="relative group max-w-2xl mx-auto">
+            {/* Apple Frosted Glass Enclosure */}
+            <div className="relative p-8 md:p-10 rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.6)] specular-highlight overflow-hidden">
+                {/* Smooth Circling Border Lighting */}
+                <CirclingBorderLight duration={10} color="rgba(255, 255, 255, 0.9)" />
 
-            <div className="relative p-8 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/10 overflow-hidden">
-                {/* Border Beam Animation - Replaced with Global Component */}
-                <BorderBeam size={250} duration={12} delay={9} colorFrom="#06b6d4" colorTo="#06b6d4" />
+                {/* Hairline Specular Reflection */}
+                <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
-                {/* Inner Border Mask to Clean Edges - No longer strictly needed with the component's masking, but kept for background opacity */}
-                <div className="absolute inset-[1px] rounded-2xl bg-black/90 z-0" />
-
-                {/* Decorative Tech Elements - Re-added on top of mask */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-50 z-10" />
-                <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-cyan-500/30 rounded-br-2xl z-10" />
-                <div className="absolute top-4 right-4 flex gap-2 z-10">
-                    <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                    <div className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse delay-75" />
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse delay-150" />
+                <div className="mb-8 text-center md:text-left">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">
+                        Say hello
+                    </span>
+                    <h3 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
+                        Let&apos;s talk about your idea
+                    </h3>
+                    <p className="text-sm text-neutral-400 mt-2">
+                        Your project doesn&apos;t need to be fully figured out. Tell me what you&apos;re making, what kind of video you have in mind, and when you might need it.
+                    </p>
+                    <p className="text-xs text-neutral-400 mt-3">
+                        Prefer a DM? <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="text-neutral-200 underline underline-offset-2 hover:text-white">Find me on Instagram</a>.
+                    </p>
                 </div>
 
-                <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
-                    <div className="group">
-                        <label htmlFor="name" className="block text-xs font-bold tracking-[0.2em] text-cyan-400 mb-2 uppercase">
-                        // Identification_Name
-                        </label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            className="w-full p-4 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/20 focus:outline-none focus:border-cyan-500 focus:shadow-[0_0_20px_rgba(0,255,255,0.2)] transition-all duration-300 hover:border-cyan-500/50"
-                            placeholder="ENTER_NAME"
-                            required
-                        />
+                    {emailReady ? (
+                        <form className="space-y-5 relative z-10" onSubmit={handleSubmit}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label htmlFor="name" className="block text-xs font-medium text-neutral-300 mb-2 flex items-center gap-2">
+                                <FontAwesomeIcon icon={faUser} className="text-[10px] text-neutral-500" />
+                                <span>Your Name</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-200"
+                                placeholder="Your name"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label htmlFor="email" className="block text-xs font-medium text-neutral-300 mb-2 flex items-center gap-2">
+                                <FontAwesomeIcon icon={faEnvelope} className="text-[10px] text-neutral-500" />
+                                <span>Email Address</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-200"
+                                placeholder="name@company.com"
+                                required
+                            />
+                        </div>
                     </div>
-                    <div className="group">
-                        <label htmlFor="email" className="block text-xs font-bold tracking-[0.2em] text-cyan-400 mb-2 uppercase">
-                        // Comm_Channel_Email
-                        </label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            className="w-full p-4 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/20 focus:outline-none focus:border-cyan-500 focus:shadow-[0_0_20px_rgba(0,255,255,0.2)] transition-all duration-300 hover:border-cyan-500/50"
-                            placeholder="ENTER_EMAIL"
-                            required
-                        />
-                    </div>
-                    <div className="grid grid-cols-2 gap-6">
-                        <div className="group">
-                            <label htmlFor="company" className="block text-xs font-bold tracking-[0.2em] text-cyan-400 mb-2 uppercase">
-                            // Entity_Name
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label htmlFor="company" className="block text-xs font-medium text-neutral-300 mb-2 flex items-center gap-2">
+                                <FontAwesomeIcon icon={faBuilding} className="text-[10px] text-neutral-500" />
+                                <span>Company or brand (optional)</span>
                             </label>
                             <input
                                 type="text"
                                 id="company"
                                 name="company"
-                                className="w-full p-4 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/20 focus:outline-none focus:border-cyan-500 focus:shadow-[0_0_20px_rgba(0,255,255,0.2)] transition-all duration-300 hover:border-cyan-500/50"
-                                placeholder="ENTER_COMPANY"
+                                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-200"
+                                placeholder="If you have one"
                             />
                         </div>
-                        <div className="group">
-                            <label htmlFor="budget" className="block text-xs font-bold tracking-[0.2em] text-cyan-400 mb-2 uppercase">
-                            // Resource_Alloc
+
+                        <div>
+                            <label htmlFor="budget" className="block text-xs font-medium text-neutral-300 mb-2 flex items-center gap-2">
+                                <FontAwesomeIcon icon={faSliders} className="text-[10px] text-neutral-500" />
+                                <span>What are you looking for?</span>
                             </label>
                             <select
                                 id="budget"
                                 name="budget"
-                                className="w-full p-4 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-cyan-500 focus:shadow-[0_0_20px_rgba(0,255,255,0.2)] transition-all duration-300 appearance-none hover:border-cyan-500/50"
+                                className="w-full px-4 py-3 rounded-xl bg-[#0f0f14] border border-white/10 text-white text-sm focus:outline-none focus:border-white/30 transition-all duration-200"
                             >
-                                <option value="" className="bg-black">SELECT_RANGE</option>
-                                <option value="project" className="bg-black">PROJECT_BASED</option>
-                                <option value="fulltime" className="bg-black">FULL_TIME</option>
-                                <option value="high" className="bg-black">HIGH_BUDGET</option>
+                                <option value="3D product video">3D product video</option>
+                                <option value="Card animation">Card animation</option>
+                                <option value="Short brand film">Short brand film</option>
+                                <option value="Not sure yet">Not sure yet</option>
                             </select>
                         </div>
                     </div>
-                    <div className="group">
-                        <label htmlFor="message" className="block text-xs font-bold tracking-[0.2em] text-cyan-400 mb-2 uppercase">
-                        // Transmission_Data
+
+                    <div>
+                        <label htmlFor="message" className="block text-xs font-medium text-neutral-300 mb-2 flex items-center gap-2">
+                            <FontAwesomeIcon icon={faCommentDots} className="text-[10px] text-neutral-500" />
+                            <span>A little about your project</span>
                         </label>
                         <textarea
                             id="message"
                             name="message"
                             rows={4}
-                            className="w-full p-4 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/20 focus:outline-none focus:border-cyan-500 focus:shadow-[0_0_20px_rgba(0,255,255,0.2)] transition-all duration-300 hover:border-cyan-500/50"
-                            placeholder="INITIATE_MESSAGE_SEQUENCE..."
+                            className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-200"
+                            placeholder="What are you making? Where will the video be used? An idea and a rough timeline are enough to start."
                             required
                         ></textarea>
                     </div>
@@ -143,28 +171,43 @@ export default function ContactForm() {
                     <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="w-full relative group overflow-hidden bg-white text-black font-bold py-4 rounded-lg hover:bg-cyan-400 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-transparent bg-clip-padding"
+                        className="w-full relative flex items-center justify-center gap-2.5 py-3.5 rounded-xl bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_30px_rgba(255,255,255,0.15)] group"
                     >
-                        {/* Button Shine Border */}
-                        <div className="absolute inset-0 p-[2px] rounded-lg bg-gradient-to-r from-transparent via-cyan-500 to-transparent bg-[length:200%_auto] animate-shine opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-                        <span className="relative z-10 tracking-[0.2em] uppercase">
-                            {status === "loading" ? "TRANSMITTING..." : "INITIATE_TRANSMISSION"}
-                        </span>
-                        <div className="absolute inset-0 bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                        {status === "loading" ? (
+                            <>
+                                <FontAwesomeIcon icon={faCircleNotch} className="animate-spin text-sm" />
+                                <span>Sending your message...</span>
+                            </>
+                        ) : (
+                            <>
+                                <span>Send your message</span>
+                                <FontAwesomeIcon icon={faPaperPlane} className="text-xs group-hover:translate-x-0.5 transition-transform duration-200" />
+                            </>
+                        )}
                     </button>
 
                     {status === "success" && (
-                        <div className="p-4 border border-green-500/30 bg-green-500/10 rounded text-green-400 text-center text-sm tracking-widest uppercase">
-                        // Transmission_Successful
+                        <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 flex items-center gap-3 text-sm">
+                            <FontAwesomeIcon icon={faCheckCircle} className="text-emerald-400" />
+                            <span>Thanks for reaching out. Your message was sent; I&apos;ll be in touch after I&apos;ve had a chance to read it.</span>
                         </div>
                     )}
                     {status === "error" && (
-                        <div className="p-4 border border-red-500/30 bg-red-500/10 rounded text-red-400 text-center text-sm tracking-widest uppercase">
-                        // Error: {errorMessage}
+                        <div className="p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 flex items-center gap-3 text-sm">
+                            <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-400" />
+                            <span>{errorMessage}</span>
+                            <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="ml-auto shrink-0 underline underline-offset-2 hover:text-white">Open Instagram</a>
                         </div>
                     )}
-                </form>
+                        </form>
+                    ) : (
+                        <div className="relative z-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-neutral-300">
+                            <p>For now, the best way to reach me is on Instagram. Tell me a little about your product and the kind of video you have in mind.</p>
+                            <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950 transition-colors hover:bg-neutral-200">
+                                Message me on Instagram
+                            </a>
+                        </div>
+                    )}
             </div>
         </div>
     );

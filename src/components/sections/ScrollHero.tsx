@@ -1,12 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faCube,
+    faWandMagicSparkles,
+    faChevronDown,
+    faFilm,
+    faPlay,
+} from "@fortawesome/free-solid-svg-icons";
 
 /**
  * Apple-style scroll-scrubbed hero.
- * A sequence of WebP frames (extracted from cocu-earbuds-1.mp4) is drawn onto a
- * <canvas>. As the user scrolls through the tall "track", we map scroll progress
- * to a frame index — giving a faux-3D camera move without any WebGL/3D runtime.
+ * A sequence of WebP frames is drawn onto a <canvas>.
+ * As the user scrolls, scroll progress maps to a frame index giving a
+ * smooth, lightweight 3D camera move with zero heavy WebGL dependencies.
  */
 
 const FRAME_COUNT = 151;
@@ -14,7 +22,6 @@ const TRACK_VH = 400; // height of the scroll track in viewport heights
 const framePath = (i: number) =>
     `/sequence/cocu/frame_${String(i).padStart(4, "0")}.webp`;
 
-// map x from [a,b] -> [0,1], clamped
 const range = (x: number, a: number, b: number) =>
     Math.min(1, Math.max(0, (x - a) / (b - a)));
 
@@ -22,14 +29,12 @@ export default function ScrollHero() {
     const trackRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const imagesRef = useRef<HTMLImageElement[]>([]);
-    const frameRef = useRef(0); // current (float) frame index
+    const frameRef = useRef(0);
 
     const [progress, setProgress] = useState(0);
     const [loaded, setLoaded] = useState(0);
-    const [started, setStarted] = useState(false); // first frame painted
+    const [started, setStarted] = useState(false);
 
-    // Draw the given frame index in "cover" mode, falling back to the nearest
-    // already-loaded frame so fast scrolls never flash an empty canvas.
     const draw = useCallback((index: number) => {
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -66,8 +71,6 @@ export default function ScrollHero() {
         draw(frameRef.current);
     }, [draw]);
 
-    // Preload every frame. Total payload is tiny (~1.8MB WebP), so we just fetch
-    // them all and reveal the hero as soon as frame 1 is ready.
     useEffect(() => {
         let mounted = true;
         let count = 0;
@@ -93,7 +96,6 @@ export default function ScrollHero() {
         return () => { mounted = false; };
     }, [draw]);
 
-    // Scroll → frame mapping, throttled to one update per animation frame.
     useEffect(() => {
         let raf = 0;
         const onScroll = () => {
@@ -122,82 +124,136 @@ export default function ScrollHero() {
         };
     }, [draw, resize]);
 
-    // Overlay choreography driven by scroll progress.
-    const titleOut = range(progress, 0.0, 0.22);
+    const titleOut = range(progress, 0.0, 0.10);
     const cueOut = range(progress, 0.0, 0.06);
-    const tagIn = range(progress, 0.42, 0.55);
-    const tagOut = range(progress, 0.82, 0.95);
-    const tagOpacity = Math.min(tagIn, 1 - tagOut);
+    const hudIn = range(progress, 0.15, 0.28);
+    const hudOut = range(progress, 0.85, 0.96);
+    const hudOpacity = Math.min(hudIn, 1 - hudOut);
 
     return (
         <section ref={trackRef} style={{ height: `${TRACK_VH}vh` }} className="relative w-full">
-            {/* Pinned stage */}
-            <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#050505]">
-                <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+            {/* Pinned Stage */}
+            <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#060608]">
+                <canvas ref={canvasRef} className="absolute inset-0 h-full w-full object-cover" />
 
-                {/* Readability gradients */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-[#050505]" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] to-transparent" />
+                {/* Subtle Apple Cinema Vignette & Gradients */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060608]/70 via-transparent to-[#060608]" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#060608] via-[#060608]/80 to-transparent" />
 
-                {/* Scene 1 — intro headline */}
+                {/* Ambient Radial Spotlight */}
+                <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/[0.02] rounded-full blur-[140px]" />
+
+                {/* Scene 1 — Apple Pro Intro Headline */}
                 <div
-                    className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center text-white"
+                    className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
                     style={{
                         opacity: 1 - titleOut,
-                        transform: `translateY(${titleOut * -60}px) scale(${1 - titleOut * 0.06})`,
-                        filter: `blur(${titleOut * 6}px)`,
+                        transform: `translateY(${titleOut * -50}px) scale(${1 - titleOut * 0.04})`,
+                        filter: `blur(${titleOut * 4}px)`,
                         pointerEvents: titleOut > 0.5 ? "none" : "auto",
                     }}
                 >
-                    <p className="mb-6 text-xs font-bold uppercase tracking-[0.4em] text-cyan-400/80">
-                        {"// Motion Designer & Animator"}
-                    </p>
-                    <h1 className="mb-6 text-6xl font-bold leading-none tracking-tighter drop-shadow-2xl md:text-9xl">
-                        I MAKE
+                    {/* Glass Tag Pill */}
+                    <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.4)] specular-highlight">
+                        <FontAwesomeIcon icon={faCube} className="text-xs text-neutral-300" />
+                        <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-neutral-300">
+                            Aldyernesto · Motion Designer
+                        </span>
+                    </div>
+
+                    <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.04em] leading-[1.02] max-w-6xl text-balance">
+                        <span className="text-titanium">Your product,</span>
                         <br />
-                        <span className="bg-gradient-to-r from-cyan-300 via-white to-cyan-300 bg-clip-text text-transparent">
-                            THINGS MOVE
+                        <span className="bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent">
+                            worth a closer look.
                         </span>
                     </h1>
-                    <p className="mx-auto max-w-2xl text-lg font-light tracking-wide text-white/85 drop-shadow-lg md:text-2xl">
-                        Motion designer & animator crafting cinematic motion graphics, 3D animation, and kinetic stories for brands that refuse to sit still.
+
+                    <p className="mx-auto max-w-2xl text-base md:text-xl font-normal leading-relaxed text-neutral-300">
+                        I&apos;m Aldi. I make 3D product videos, card animations, and short brand films that help people see what makes your product special.
                     </p>
+
+                    {/* Quick Specs Pill */}
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
+                            <FontAwesomeIcon icon={faFilm} className="text-[10px] text-neutral-400" />
+                            <span>Cocu earbuds · 3D product film</span>
+                        </div>
+                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
+                            <FontAwesomeIcon icon={faPlay} className="text-[10px] text-neutral-400" />
+                            <span>Scroll to Explore</span>
+                        </div>
+                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
+                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+                            <span>Made with Blender</span>
+                        </div>
+                    </div>
                 </div>
 
-                {/* Scene 2 — mid-scroll tagline */}
+                {/* Scene 2 — Apple Cinema HUD (Unobtrusive Floating Glass Edge Badges) */}
+                {/* Center of canvas remains 100% UNCLUTTERED so the 3D model and its baked-in "COCU C1" text shine with zero collision */}
                 <div
-                    className="absolute inset-0 z-20 flex items-center justify-center px-4 text-center"
-                    style={{ opacity: tagOpacity, pointerEvents: "none" }}
+                    className="absolute inset-x-6 md:inset-x-12 bottom-12 z-20 flex flex-col sm:flex-row items-center justify-between gap-4 pointer-events-none transition-opacity duration-300"
+                    style={{
+                        opacity: hudOpacity,
+                        transform: `translateY(${(1 - hudIn) * 20}px)`,
+                    }}
                 >
-                    <h2 className="text-4xl font-bold tracking-tighter text-white drop-shadow-2xl md:text-7xl">
-                        Crafted frame by frame.
-                        <br />
-                        <span className="text-cyan-400">Built to move people.</span>
-                    </h2>
+                    {/* Left HUD: Hardware / 3D Spec Pill */}
+                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#0c0c10]/80 backdrop-blur-2xl border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] specular-highlight">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+                        <div className="flex flex-col text-left">
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                                The piece you&apos;re watching
+                            </span>
+                            <span className="text-xs font-semibold text-white">
+                                Cocu C1 · Wireless earbuds
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Right HUD: Camera & Frame Index */}
+                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#0c0c10]/80 backdrop-blur-2xl border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] specular-highlight">
+                        <div className="flex flex-col text-right">
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                                See more below
+                            </span>
+                            <span className="text-xs font-semibold text-neutral-200">
+                                More projects · How I work
+                            </span>
+                        </div>
+                        <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-white text-xs">
+                            <FontAwesomeIcon icon={faCube} />
+                        </div>
+                    </div>
                 </div>
 
-                {/* Scroll cue */}
+                {/* Scroll Indicator Cue (Apple Style Glass Capsule) */}
                 <div
-                    className="absolute bottom-10 left-1/2 z-30 -translate-x-1/2 flex flex-col items-center gap-2"
+                    className="absolute bottom-8 left-1/2 z-30 -translate-x-1/2 flex flex-col items-center gap-2 transition-opacity duration-300 pointer-events-none"
                     style={{ opacity: 1 - cueOut }}
                 >
-                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Scroll</span>
-                    <span className="flex h-9 w-5 justify-center rounded-full border border-white/30 pt-1.5">
-                        <span className="h-1.5 w-1 animate-bounce rounded-full bg-cyan-400" />
-                    </span>
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 text-neutral-400">
+                        <span className="text-[10px] font-medium tracking-[0.2em] uppercase">Scroll to watch the film</span>
+                        <FontAwesomeIcon icon={faChevronDown} className="text-[10px] animate-bounce" />
+                    </div>
                 </div>
 
-                {/* Loading overlay (fades out once the first frame is ready) */}
+                {/* Smooth Loading Experience Capsule */}
                 <div
-                    className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[#050505] transition-opacity duration-700"
+                    className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[#060608] transition-opacity duration-700"
                     style={{ opacity: started ? 0 : 1, pointerEvents: started ? "none" : "auto" }}
                 >
-                    <span className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-400/70">Loading experience</span>
-                    <div className="h-[2px] w-40 overflow-hidden rounded-full bg-white/10">
-                        <div
-                            className="h-full bg-cyan-400 transition-[width] duration-200"
-                            style={{ width: `${(loaded / FRAME_COUNT) * 100}%` }}
-                        />
+                    <div className="p-6 rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 flex flex-col items-center gap-3">
+                        <span className="text-xs font-medium uppercase tracking-[0.25em] text-neutral-400">
+                            Loading the film
+                        </span>
+                        <div className="h-1.5 w-48 overflow-hidden rounded-full bg-white/10">
+                            <div
+                                className="h-full bg-white transition-[width] duration-200"
+                                style={{ width: `${(loaded / FRAME_COUNT) * 100}%` }}
+                            />
+                        </div>
                     </div>
                 </div>
             </div>

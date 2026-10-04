@@ -13,6 +13,20 @@ const config: Config = {
                 "gradient-conic":
                     "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
             },
+            colors: {
+                obsidian: "#060608",
+                carbon: "#0c0c10",
+                titanium: {
+                    DEFAULT: "#f5f5f7",
+                    muted: "#86868b",
+                    dark: "#1d1d1f",
+                },
+                gold: {
+                    DEFAULT: "#d4af37",
+                    champagne: "#f3e7cb",
+                    muted: "#9e8338",
+                },
+            },
             keyframes: {
                 shine: {
                     "0%": { backgroundPosition: "200% center" },

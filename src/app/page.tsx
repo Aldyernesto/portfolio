@@ -1,94 +1,105 @@
 import ContactForm from "@/components/ui/ContactForm";
 import Image from "next/image";
-import FolderVideoGrid from "@/components/ui/FolderVideoGrid";
-import { Neon3DCard } from "@/components/ui/Neon3DCard";
-import { AnimatedText } from "@/components/ui/AnimatedText";
 import { Navbar } from "@/components/ui/Navbar";
 import ScrollHero from "@/components/sections/ScrollHero";
+import AppleServices from "@/components/sections/AppleServices";
+import AppleWorkTheater from "@/components/sections/AppleWorkTheater";
+import AppleProcess from "@/components/sections/AppleProcess";
+import { Footer } from "@/components/ui/Footer";
+import { AnimatedText } from "@/components/ui/AnimatedText";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faWandMagicSparkles, faQuoteLeft } from "@fortawesome/free-solid-svg-icons";
 
 export default function Home() {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-between bg-[#050505]">
+        <main className="flex min-h-screen flex-col items-center justify-between bg-[#060608] text-neutral-100 selection:bg-neutral-800 selection:text-white">
             <Navbar />
             <ScrollHero />
 
-            <section className="w-full py-24 px-4 bg-[#050505] overflow-hidden">
-                <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+            {/* Value Proposition / Designer Philosophy */}
+            <section className="w-full py-28 px-6 md:px-12 bg-[#060608] relative overflow-hidden border-b border-white/[0.06]">
+                {/* Ambient Radial Spotlight */}
+                <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[160px] pointer-events-none" />
+
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
                     <div className="flex-1 text-left order-2 md:order-1">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-neutral-400 mb-6 specular-highlight">
+                            <FontAwesomeIcon icon={faWandMagicSparkles} className="text-[10px] text-neutral-400" />
+                            <span className="uppercase tracking-[0.2em] font-mono text-[11px]">A little about me</span>
+                        </div>
+
                         <AnimatedText
-                            text='I am a motion designer who turns static ideas into motion that breathes. From kinetic typography to 3D animation, I craft movement that makes brands impossible to scroll past.'
-                            highlight="motion designer"
-                            className="text-2xl md:text-5xl font-medium text-white leading-relaxed"
-                            highlightClassName="text-cyan-400"
+                            text="I’m Aldi, the person behind Aldyernesto. I make product films and motion pieces that help people notice the details: how a product looks, moves, and feels. If you have a launch or a story to tell, let’s make it clear and worth watching."
+                            highlight="I’m Aldi"
+                            className="text-2xl sm:text-3xl md:text-5xl font-medium text-white leading-tight tracking-[-0.02em]"
+                            highlightClassName="text-titanium underline decoration-white/20 underline-offset-8"
                         />
+
+                        <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-neutral-400 border-t border-white/[0.06] pt-6">
+                            <div>
+                                <span className="font-semibold text-white block text-sm">Product films</span>
+                                <span>Made to show the details</span>
+                            </div>
+                            <div className="h-6 w-[1px] bg-white/10" />
+                            <div>
+                                <span className="font-semibold text-white block text-sm">Blender 3D</span>
+                                <span>From model to final frame</span>
+                            </div>
+                            <div className="h-6 w-[1px] bg-white/10" />
+                            <div>
+                                <span className="font-semibold text-white block text-sm">Motion design</span>
+                                <span>For products and brands</span>
+                            </div>
+                        </div>
                     </div>
+
                     <div className="flex-1 flex justify-center order-1 md:order-2 relative">
-                        <div className="relative w-[350px] h-[450px] md:w-[500px] md:h-[600px] grayscale hover:grayscale-0 transition-all duration-500">
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10" />
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-cyan-500/10 blur-[100px] rounded-full -z-10" />
-                            <Image
-                                src="/images/hero_avatar.png"
-                                alt="Hero Avatar"
-                                fill
-                                className="object-cover object-top [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
-                                priority
-                            />
+                        <div className="relative w-[300px] h-[380px] sm:w-[380px] sm:h-[480px] md:w-[440px] md:h-[540px] rounded-3xl overflow-hidden bg-gradient-to-b from-white/[0.05] to-transparent p-2 border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.8)] specular-highlight">
+                            <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#0a0a0e]">
+                                <Image
+                                    src="/images/hero_avatar.png"
+                                    alt="Aldyernesto Motion Designer"
+                                    fill
+                                    className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                                    priority
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-transparent opacity-80" />
+                                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-black/60 backdrop-blur-xl border border-white/10 flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                                        <span className="text-[11px] font-mono text-neutral-300">Aldi · Motion designer</span>
+                                    </div>
+                                    <span className="text-[10px] font-mono text-neutral-400 uppercase">Based in Indonesia</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="w-full py-20 px-4 md:px-10 bg-[#050505]" id="solutions">
-                <div className="text-center mb-20">
-                    <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-white mb-4">
-                        SERVICES
-                    </h2>
-                    <div className="h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-cyan-500 to-transparent mb-6" />
-                    <p className="text-cyan-400/60 tracking-[0.3em] text-sm font-bold uppercase">
-                        // WHAT_I_CRAFT
-                    </p>
+            {/* Core Capabilities (Apple 3D Glass Bento Grid) */}
+            <AppleServices />
+
+            {/* Selected Works (Apple Work Theater with Full Video Player) */}
+            <AppleWorkTheater />
+
+            {/* Production Pipeline & Verified Toolchain */}
+            <AppleProcess />
+
+            {/* Contact & Inquiries (Apple Frosted Glass Form) */}
+            <section className="w-full relative bg-[#060608] py-28 px-6 md:px-12" id="contact">
+                {/* Background Atmosphere */}
+                <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-white/[0.015] blur-[150px] rounded-full" />
                 </div>
-                <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <Neon3DCard
-                        title="Motion Graphics"
-                        description="Kinetic typography, animated logos, and graphic systems that give your brand a living pulse."
-                        image="/images/bento_journey.png"
-                        color="#00ffff"
-                    />
-                    <Neon3DCard
-                        title="3D & VFX"
-                        description="Cinematic 3D animation, product reveals, and visual effects that turn concepts into spectacle."
-                        image="/images/bento_3d_vis.png"
-                        color="#ff00ff"
-                    />
-                    <Neon3DCard
-                        title="Brand & Social"
-                        description="Scroll-stopping reels, explainers, and brand films crafted to hold attention frame after frame."
-                        image="/images/bento_graphic_design.png"
-                        color="#00ff00"
-                    />
+
+                <div className="max-w-4xl mx-auto relative z-10">
+                    <ContactForm emailReady={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL && process.env.CONTACT_TO_EMAIL)} />
                 </div>
             </section>
 
-            <section className="w-full min-h-screen relative bg-[#050505]" id="work">
-                <FolderVideoGrid />
-            </section>
-
-            <section className="w-full relative bg-[#050505] pb-20 pt-40" id="contact">
-                {/* Glassy Transition Overlay */}
-                <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#050505] to-transparent z-10 pointer-events-none" />
-                <div className="absolute top-[-100px] left-0 w-full h-[200px] bg-cyan-900/10 blur-[100px] pointer-events-none" />
-
-                <div className="max-w-4xl mx-auto px-4 relative z-20">
-                    <h2 className="text-5xl md:text-7xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-b from-white to-white/20">
-                        Let's Make It Move
-                    </h2>
-
-                    <div className="transform transition-all duration-500 hover:scale-[1.01] hover:shadow-[0_0_100px_rgba(0,255,255,0.1)]">
-                        <ContactForm />
-                    </div>
-                </div>
-            </section>
+            {/* Apple Minimalist Footer */}
+            <Footer />
         </main>
     );
 }

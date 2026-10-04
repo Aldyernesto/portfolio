@@ -26,16 +26,17 @@ export async function POST(request: Request) {
 
         const { name, email, company, budget, message } = result.data;
 
-        // In a real scenario, you would use your own email here
-        // For now, we'll simulate the send or use a placeholder if no key
-        if (!process.env.RESEND_API_KEY) {
-            console.log("Resend API Key missing, logging submission:", result.data);
-            return NextResponse.json({ success: true, message: "Message logged (Dev mode)" });
+        if (!process.env.RESEND_API_KEY || !process.env.CONTACT_FROM_EMAIL || !process.env.CONTACT_TO_EMAIL) {
+            return NextResponse.json(
+                { error: "The contact form isn't ready to send yet. You can message me on Instagram instead." },
+                { status: 503 }
+            );
         }
 
         const data = await resend.emails.send({
-            from: "Portfolio Contact <onboarding@resend.dev>",
-            to: ["aldyernesto@gmail.com"], // Ideally from env var
+            from: process.env.CONTACT_FROM_EMAIL,
+            to: [process.env.CONTACT_TO_EMAIL],
+            reply_to: email,
             subject: `New Inquiry from ${name}`,
             text: `
         Name: ${name}
@@ -48,11 +49,19 @@ export async function POST(request: Request) {
       `,
         });
 
-        return NextResponse.json({ success: true, data });
+        if (data.error || !data.data?.id) {
+            console.error("Contact email was not accepted:", data.error);
+            return NextResponse.json(
+                { error: "I couldn't send your message right now. Please try again later or message me on Instagram." },
+                { status: 502 }
+            );
+        }
+
+        return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Contact API Error:", error);
         return NextResponse.json(
-            { error: "Internal Server Error", details: error instanceof Error ? error.message : String(error) },
+            { error: "I couldn't send your message right now. Please try again later or message me on Instagram." },
             { status: 500 }
         );
     }

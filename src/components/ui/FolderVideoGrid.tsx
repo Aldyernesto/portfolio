@@ -95,7 +95,7 @@ export default function FolderVideoGrid() {
             {/* Sidebar / Folder List */}
             <div className="w-full md:w-1/3 flex flex-col gap-2">
                 <h2 className="text-xs font-bold tracking-[0.2em] mb-6 text-white/50 border-b border-white/10 pb-2">
-          // SELECTED_WORK
+                    {"// SELECTED_WORK"}
                 </h2>
 
                 {FOLDERS.map((folder) => (
