@@ -266,10 +266,10 @@ export default function AppleWorkTheater() {
 
                             <a
                                 href="#contact"
-                                className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-white text-neutral-950 font-semibold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-colors shadow-lg"
+                                className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-2xl bg-white text-neutral-950 font-semibold text-xs tracking-wide text-center leading-snug hover:bg-neutral-200 transition-colors shadow-lg"
                             >
-                                <span>Have something similar in mind? Let&apos;s talk</span>
-                                <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="text-[11px]" />
+                                <span>Let&apos;s talk about your project</span>
+                                <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="shrink-0 text-[11px]" />
                             </a>
                         </div>
                     </div>
