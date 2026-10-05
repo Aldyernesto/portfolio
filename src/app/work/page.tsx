@@ -12,6 +12,18 @@ export const metadata: Metadata = {
     title: "Selected Work — Aldyernesto | 3D Product & Motion",
     description:
         "Watch Aldi's 3D product reveals, card animations, and brand films, including Blender work and an Elixir honey simulation made with 3ds Max and Phoenix.",
+    openGraph: {
+        url: "https://aldyernesto.my.id/work",
+        title: "Selected Work — Aldyernesto",
+        description: "Product reveals, card animation, and brand films. See the work up close.",
+        images: [{ url: "/images/share-work.jpg", width: 1200, height: 630, alt: "Selected work by Aldyernesto — product films and motion design" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Selected Work — Aldyernesto",
+        description: "Product reveals, card animation, and brand films. See the work up close.",
+        images: ["/images/share-work.jpg"],
+    },
 };
 
 const FEATURED = [
