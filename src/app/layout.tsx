@@ -23,13 +23,13 @@ export const metadata: Metadata = {
         siteName: "Aldyernesto",
         title: "Aldyernesto — Products in Motion",
         description: "3D product films, card animation, and brand motion by Aldi.",
-        images: [{ url: "/images/share-home.jpg", width: 1200, height: 630, alt: "Aldyernesto product motion portfolio — 3D phone reveal" }],
+        images: [{ url: "/images/share-home-v2.jpg", width: 1200, height: 630, alt: "Aldyernesto product motion portfolio — 3D phone reveal" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Aldyernesto — Products in Motion",
         description: "3D product films, card animation, and brand motion by Aldi.",
-        images: ["/images/share-home.jpg"],
+        images: ["/images/share-home-v2.jpg"],
     },
 };
 

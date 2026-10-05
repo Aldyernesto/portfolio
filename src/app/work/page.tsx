@@ -16,13 +16,13 @@ export const metadata: Metadata = {
         url: "https://aldyernesto.my.id/work",
         title: "Selected Work — Aldyernesto",
         description: "Product reveals, card animation, and brand films. See the work up close.",
-        images: [{ url: "/images/share-work.jpg", width: 1200, height: 630, alt: "Selected work by Aldyernesto — product films and motion design" }],
+        images: [{ url: "/images/share-work-v2.jpg", width: 1200, height: 630, alt: "Selected work by Aldyernesto — product films and motion design" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Selected Work — Aldyernesto",
         description: "Product reveals, card animation, and brand films. See the work up close.",
-        images: ["/images/share-work.jpg"],
+        images: ["/images/share-work-v2.jpg"],
     },
 };
 
