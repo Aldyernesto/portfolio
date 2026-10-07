@@ -88,6 +88,16 @@ const PROJECTS: Project[] = [
             "A short product film built around a group of bottles. Subtle lighting and a restrained camera keep the focus on the product itself.",
         highlights: "Bottle packshot · Studio lighting",
     },
+    {
+        id: "07",
+        title: "HaramainKU: Hajj Brand Film",
+        category: "Brand & Product",
+        tools: ["Video Editing", "Interview + B-roll", "Kinetic Captions"],
+        video: "/video/haji-brand-film.mp4",
+        description:
+            "A two-and-a-half-minute brand film for a Hajj travel company. I built the story around the director's interview and footage from Makkah, with on-screen captions carrying the key lines.",
+        highlights: "Interview-led brand film · 4K source",
+    },
 ];
 
 type CategoryFilter = "All" | Project["category"];

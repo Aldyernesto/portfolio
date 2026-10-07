@@ -62,6 +62,13 @@ const FEATURED = [
         video: "/video/Ayunta rev03.mp4",
         desc: "A short bottle film where quiet camera movement and soft studio light let the packaging speak for itself.",
     },
+    {
+        no: "06",
+        title: "HaramainKU: Hajj Brand Film",
+        tag: "Brand Film",
+        video: "/video/haji-brand-film.mp4",
+        desc: "An interview-led brand film for a Hajj travel company, cut from the director's interview and footage from Makkah.",
+    },
 ];
 
 export default function WorkPage() {
