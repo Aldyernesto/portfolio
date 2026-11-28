@@ -28,7 +28,7 @@ export const Navbar = () => {
 
     const navItems = [
         { label: "Products", href: "#products", icon: faCode },
-        { label: "3D work", href: "#work", icon: faFilm },
+        { label: "Films", href: "#work", icon: faFilm },
         { label: "3D services", href: "#capabilities", icon: faCube },
         { label: "Let's talk", href: "#contact", icon: faEnvelope },
     ];

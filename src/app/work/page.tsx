@@ -82,7 +82,7 @@ export default function WorkPage() {
                             ALDYERNESTO
                         </span>
                         <span className="hidden sm:inline text-[10px] font-mono uppercase tracking-widest text-neutral-500">
-                            {"// 3D & motion work"}
+                            {"// Films & 3D motion"}
                         </span>
                     </Link>
                     <div className="flex items-center gap-3">

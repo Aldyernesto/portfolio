@@ -219,7 +219,7 @@ export default function ScrollHero() {
                                 See more below
                             </span>
                             <span className="text-xs font-semibold text-neutral-200">
-                                Products · 3D work
+                                Products · Films
                             </span>
                         </div>
                         <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-white text-xs">
