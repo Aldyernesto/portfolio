@@ -153,10 +153,10 @@ export default function AppleWorkTheater() {
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-neutral-300 mb-4 specular-highlight">
                             <FontAwesomeIcon icon={faFilm} className="text-[11px] text-neutral-400" />
-                            <span className="uppercase tracking-[0.2em] font-medium text-[11px]">A few projects</span>
+                            <span className="uppercase tracking-[0.2em] font-medium text-[11px]">3D work</span>
                         </div>
                         <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-white">
-                            Here&apos;s what <span className="text-titanium">I&apos;ve made.</span>
+                            Some films <span className="text-titanium">I&apos;ve made.</span>
                         </h2>
                     </div>
 

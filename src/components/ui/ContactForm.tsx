@@ -79,11 +79,13 @@ export default function ContactForm({ emailReady }: { emailReady: boolean }) {
                         Let&apos;s talk about your idea
                     </h3>
                     <p className="text-sm text-neutral-400 mt-2">
-                        Your project doesn&apos;t need to be fully figured out. Tell me what you&apos;re making, what kind of video you have in mind, and when you might need it.
+                        Hiring for a product or engineering role, need an app built, or want a 3D film for a launch? Tell me what you&apos;re working on. It doesn&apos;t need to be fully figured out.
                     </p>
-                    <p className="text-xs text-neutral-400 mt-3">
-                        Prefer a DM? <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="text-neutral-200 underline underline-offset-2 hover:text-white">Find me on Instagram</a>.
-                    </p>
+                    {emailReady && (
+                        <p className="text-xs text-neutral-400 mt-3">
+                            Prefer a message? Find me on <a href="https://www.linkedin.com/in/aldi-noorzaman-027945193" target="_blank" rel="noopener noreferrer" className="text-neutral-200 underline underline-offset-2 hover:text-white">LinkedIn</a> or <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="text-neutral-200 underline underline-offset-2 hover:text-white">Instagram</a>.
+                        </p>
+                    )}
                 </div>
 
                     {emailReady ? (
@@ -145,6 +147,8 @@ export default function ContactForm({ emailReady }: { emailReady: boolean }) {
                                 name="budget"
                                 className="w-full px-4 py-3 rounded-xl bg-[#0f0f14] border border-white/10 text-white text-sm focus:outline-none focus:border-white/30 transition-all duration-200"
                             >
+                                <option value="Full-time or contract role">A full-time or contract role</option>
+                                <option value="Web or mobile app">A web or mobile app</option>
                                 <option value="3D product video">3D product video</option>
                                 <option value="Card animation">Card animation</option>
                                 <option value="Short brand film">Short brand film</option>
@@ -163,7 +167,7 @@ export default function ContactForm({ emailReady }: { emailReady: boolean }) {
                             name="message"
                             rows={4}
                             className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-200"
-                            placeholder="What are you making? Where will the video be used? An idea and a rough timeline are enough to start."
+                            placeholder="What are you working on, and where do I fit in? A rough idea and timeline are enough to start."
                             required
                         ></textarea>
                     </div>
@@ -202,10 +206,15 @@ export default function ContactForm({ emailReady }: { emailReady: boolean }) {
                         </form>
                     ) : (
                         <div className="relative z-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-neutral-300">
-                            <p>For now, the best way to reach me is on Instagram. Tell me a little about your product and the kind of video you have in mind.</p>
-                            <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950 transition-colors hover:bg-neutral-200">
-                                Message me on Instagram
-                            </a>
+                            <p>For now, the best way to reach me is a direct message. Tell me a little about what you&apos;re working on: a role, an app, or a 3D film.</p>
+                            <div className="mt-5 flex flex-wrap gap-3">
+                                <a href="https://www.linkedin.com/in/aldi-noorzaman-027945193" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950 transition-colors hover:bg-neutral-200">
+                                    Message me on LinkedIn
+                                </a>
+                                <a href="https://www.instagram.com/aldyernesto" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 font-semibold text-neutral-200 transition-colors hover:bg-white/[0.08] hover:text-white">
+                                    Instagram
+                                </a>
+                            </div>
                         </div>
                     )}
             </div>

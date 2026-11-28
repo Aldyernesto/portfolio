@@ -57,7 +57,7 @@ export const AnimatedText = ({
             className={className}
         >
             <span className="sr-only">{text}</span>
-            <motion.span aria-hidden="true" className="relative inline-block">
+            <motion.span aria-hidden="true" className="relative inline">
                 {firstPart.split(" ").map((word, i) => (
                     <motion.span key={`first-${i}`} variants={child} className="inline-block mr-[0.2em] text-white">
                         {word}
@@ -73,7 +73,7 @@ export const AnimatedText = ({
                 {highlight}
             </motion.span>
 
-            <motion.span aria-hidden="true" className="relative inline-block">
+            <motion.span aria-hidden="true" className="relative inline">
                 {lastPart.split(" ").map((word, i) => (
                     <motion.span key={`last-${i}`} variants={child} className="inline-block mr-[0.2em] text-white">
                         {word}

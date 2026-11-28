@@ -5,6 +5,7 @@ import ScrollHero from "@/components/sections/ScrollHero";
 import AppleServices from "@/components/sections/AppleServices";
 import AppleWorkTheater from "@/components/sections/AppleWorkTheater";
 import AppleProcess from "@/components/sections/AppleProcess";
+import Products from "@/components/sections/Products";
 import { Footer } from "@/components/ui/Footer";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -29,7 +30,7 @@ export default function Home() {
                         </div>
 
                         <AnimatedText
-                            text="I’m Aldi, the person behind Aldyernesto. I make product films and motion pieces that help people notice the details: how a product looks, moves, and feels. If you have a launch or a story to tell, let’s make it clear and worth watching."
+                            text="I’m Aldi, the person behind Aldyernesto. These days I build software products, from the first spec to production. I came to it from 3D and motion design, so I care about how a product looks and feels as much as how it works."
                             highlight="I’m Aldi"
                             className="text-2xl sm:text-3xl md:text-5xl font-medium text-white leading-tight tracking-[-0.02em]"
                             highlightClassName="text-titanium underline decoration-white/20 underline-offset-8"
@@ -37,18 +38,18 @@ export default function Home() {
 
                         <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-neutral-400 border-t border-white/[0.06] pt-6">
                             <div>
-                                <span className="font-semibold text-white block text-sm">Product films</span>
-                                <span>Made to show the details</span>
+                                <span className="font-semibold text-white block text-sm">4 products</span>
+                                <span>Live and in use</span>
                             </div>
                             <div className="h-6 w-[1px] bg-white/10" />
                             <div>
-                                <span className="font-semibold text-white block text-sm">Blender 3D</span>
-                                <span>From model to final frame</span>
+                                <span className="font-semibold text-white block text-sm">Rust · Next.js · Flutter</span>
+                                <span>My everyday stack</span>
                             </div>
                             <div className="h-6 w-[1px] bg-white/10" />
                             <div>
-                                <span className="font-semibold text-white block text-sm">Motion design</span>
-                                <span>For products and brands</span>
+                                <span className="font-semibold text-white block text-sm">3D &amp; motion</span>
+                                <span>Doing 3D work since 2017</span>
                             </div>
                         </div>
                     </div>
@@ -58,7 +59,7 @@ export default function Home() {
                             <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#0a0a0e]">
                                 <Image
                                     src="/images/hero_avatar.png"
-                                    alt="Aldyernesto Motion Designer"
+                                    alt="Aldi Noorzaman, AI product engineer and 3D motion designer"
                                     fill
                                     className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
                                     priority
@@ -67,15 +68,18 @@ export default function Home() {
                                 <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-black/60 backdrop-blur-xl border border-white/10 flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                        <span className="text-[11px] font-mono text-neutral-300">Aldi · Motion designer</span>
+                                        <span className="text-[11px] font-mono text-neutral-300">Aldi · AI product engineer</span>
                                     </div>
-                                    <span className="text-[10px] font-mono text-neutral-400 uppercase">Based in Indonesia</span>
+                                    <span className="text-[10px] font-mono text-neutral-400 uppercase">Bogor, Indonesia</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            {/* Software products (primary work) */}
+            <Products />
 
             {/* Core Capabilities (Apple 3D Glass Bento Grid) */}
             <AppleServices />

@@ -68,7 +68,7 @@ export default function AppleProcess() {
                 <div className="text-center max-w-3xl mx-auto mb-20">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-neutral-300 mb-4 specular-highlight">
                         <FontAwesomeIcon icon={faLayerGroup} className="text-[11px] text-neutral-400" />
-                        <span className="uppercase tracking-[0.2em] font-medium text-[11px]">The Production Pipeline</span>
+                        <span className="uppercase tracking-[0.2em] font-medium text-[11px]">How a 3D project runs</span>
                     </div>
 
                     <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-white mb-6">

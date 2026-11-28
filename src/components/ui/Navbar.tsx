@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faFilm,
     faCube,
-    faLayerGroup,
+    faCode,
     faEnvelope,
     faArrowRight,
     faBars,
@@ -27,9 +27,9 @@ export const Navbar = () => {
     }, []);
 
     const navItems = [
-        { label: "See the work", href: "#work", icon: faFilm },
-        { label: "Services", href: "#capabilities", icon: faCube },
-        { label: "How I work", href: "#process", icon: faLayerGroup },
+        { label: "Products", href: "#products", icon: faCode },
+        { label: "3D work", href: "#work", icon: faFilm },
+        { label: "3D services", href: "#capabilities", icon: faCube },
         { label: "Let's talk", href: "#contact", icon: faEnvelope },
     ];
 
@@ -53,7 +53,7 @@ export const Navbar = () => {
                         <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/20 ring-1 ring-white/10 group-hover:scale-105 transition-all duration-300">
                             <Image
                                 src="/images/hero_avatar.png"
-                                alt="Aldyernesto"
+                                alt="Aldi Noorzaman"
                                 fill
                                 className="object-cover"
                             />
@@ -63,7 +63,7 @@ export const Navbar = () => {
                                 Aldyernesto
                             </span>
                             <span className="text-[10px] text-neutral-400 font-normal tracking-wide">
-                                Product films &amp; motion
+                                AI product engineer · 3D
                             </span>
                         </div>
                     </a>
@@ -140,7 +140,7 @@ export const Navbar = () => {
                                 onClick={() => setMobileOpen(false)}
                                 className="mt-2 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 transition-colors"
                             >
-                                <span>Tell me about your project</span>
+                                <span>Tell me what you&apos;re working on</span>
                                 <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
                             </a>
                         </div>

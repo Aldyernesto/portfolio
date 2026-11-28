@@ -14,21 +14,21 @@ const inter = Inter({
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://aldyernesto.my.id"),
-    title: "Aldyernesto — 3D Product Videos & Motion Design",
+    title: "Aldi Noorzaman — AI Product Engineer & 3D Motion Designer",
     description:
-        "I'm Aldi. I make 3D product videos, card animations, and short brand films in Blender. Explore the work and tell me about your project.",
+        "I'm Aldi. I design and ship software products end-to-end with AI-assisted development: Saji, ReplyKU, HaramainKU MAM, and RisetKU. I also make 3D product films in Blender.",
     openGraph: {
         type: "website",
         url: "https://aldyernesto.my.id/",
         siteName: "Aldyernesto",
-        title: "Aldyernesto — Products in Motion",
-        description: "3D product films, card animation, and brand motion by Aldi.",
-        images: [{ url: "/images/share-home-v2.jpg", width: 1200, height: 630, alt: "Aldyernesto product motion portfolio — 3D phone reveal" }],
+        title: "Aldi Noorzaman — AI Product Engineer",
+        description: "Four software products built and shipped end-to-end, plus 3D product films made in Blender.",
+        images: [{ url: "/images/share-home-v2.jpg", width: 1200, height: 630, alt: "Aldyernesto portfolio — 3D phone render by Aldi" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Aldyernesto — Products in Motion",
-        description: "3D product films, card animation, and brand motion by Aldi.",
+        title: "Aldi Noorzaman — AI Product Engineer",
+        description: "Four software products built and shipped end-to-end, plus 3D product films made in Blender.",
         images: ["/images/share-home-v2.jpg"],
     },
 };

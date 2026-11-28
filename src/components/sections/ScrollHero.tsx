@@ -7,7 +7,7 @@ import {
     faWandMagicSparkles,
     faChevronDown,
     faFilm,
-    faPlay,
+    faCode,
 } from "@fortawesome/free-solid-svg-icons";
 
 /**
@@ -157,12 +157,12 @@ export default function ScrollHero() {
                     <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.4)] specular-highlight">
                         <FontAwesomeIcon icon={faCube} className="text-xs text-neutral-300" />
                         <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-neutral-300">
-                            Aldyernesto · Motion Designer
+                            <span className="hidden sm:inline">Aldi Noorzaman · </span>AI Product Engineer
                         </span>
                     </div>
 
                     <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.04em] leading-[1.02] max-w-6xl text-balance">
-                        <span className="text-titanium">Your product,</span>
+                        <span className="text-titanium">I build software products</span>
                         <br />
                         <span className="bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent">
                             worth a closer look.
@@ -170,22 +170,22 @@ export default function ScrollHero() {
                     </h1>
 
                     <p className="mx-auto max-w-2xl text-base md:text-xl font-normal leading-relaxed text-neutral-300">
-                        I&apos;m Aldi. I make 3D product videos, card animations, and short brand films that help people see what makes your product special.
+                        I design and ship production apps end-to-end with AI-assisted development. Before software, I spent years making 3D product films. The earbuds film playing behind this text is one of mine.
                     </p>
 
                     {/* Quick Specs Pill */}
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            <span>4 products live</span>
+                        </div>
+                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
+                            <FontAwesomeIcon icon={faCode} className="text-[10px] text-neutral-400" />
+                            <span>Rust · Next.js · Flutter</span>
+                        </div>
+                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
                             <FontAwesomeIcon icon={faFilm} className="text-[10px] text-neutral-400" />
-                            <span>Cocu earbuds · 3D product film</span>
-                        </div>
-                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
-                            <FontAwesomeIcon icon={faPlay} className="text-[10px] text-neutral-400" />
-                            <span>Scroll to Explore</span>
-                        </div>
-                        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-neutral-300">
-                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
-                            <span>Made with Blender</span>
+                            <span>3D film made in Blender</span>
                         </div>
                     </div>
                 </div>
@@ -219,7 +219,7 @@ export default function ScrollHero() {
                                 See more below
                             </span>
                             <span className="text-xs font-semibold text-neutral-200">
-                                More projects · How I work
+                                Products · 3D work
                             </span>
                         </div>
                         <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-white text-xs">

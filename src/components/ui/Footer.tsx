@@ -72,7 +72,7 @@ export const Footer = () => {
                                 ALDYERNESTO
                             </span>
                             <span className="text-xs text-neutral-400">
-                                Motion designer · Product videos & animation
+                                AI product engineer · 3D & motion
                             </span>
                         </div>
                     </div>
@@ -101,7 +101,7 @@ export const Footer = () => {
                         <span className="hidden sm:inline text-neutral-700">|</span>
                         <div className="flex items-center gap-2">
                             <FontAwesomeIcon icon={faClock} className="text-[10px] text-neutral-500" />
-                            <span>Based in Indonesia / WIB:</span>
+                            <span>Bogor, Indonesia / WIB:</span>
                             <span className="font-mono text-neutral-300">{time || "--:--:--"}</span>
                         </div>
                     </div>

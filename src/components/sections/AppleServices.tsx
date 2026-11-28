@@ -169,15 +169,15 @@ export default function AppleServices() {
                 <div className="text-center max-w-3xl mx-auto mb-20">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-neutral-300 mb-4 specular-highlight">
                         <FontAwesomeIcon icon={faWandMagicSparkles} className="text-[11px] text-neutral-400" />
-                        <span className="uppercase tracking-[0.2em] font-medium text-[11px]">What I make</span>
+                        <span className="uppercase tracking-[0.2em] font-medium text-[11px]">3D &amp; motion</span>
                     </div>
 
                     <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-white mb-6">
-                        Three ways I can <span className="text-titanium">bring it to life.</span>
+                        I still make <span className="text-titanium">product films.</span>
                     </h2>
 
                     <p className="text-neutral-400 text-base md:text-lg leading-relaxed">
-                        Have a product to launch or a story to share? These are the kinds of videos I make. We can figure out the right approach together.
+                        Software takes most of my week now, but I still take on 3D work. These are the three kinds of videos I make, and we can figure out the right approach together.
                     </p>
                 </div>
 
